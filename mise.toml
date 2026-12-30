@@ -1,0 +1,11 @@
+[tools]
+gitleaks = "8.28.0"
+lefthook = "2.3.3"
+
+# `mise install` after cloning also installs the Git hooks.
+[hooks]
+postinstall = "lefthook install"
+
+[tasks.secret-scan]
+description = "Run the shared secret check on the whole tree"
+run = "lefthook run secret-scan"
